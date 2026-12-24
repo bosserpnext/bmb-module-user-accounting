@@ -1,0 +1,29 @@
+{
+  "name": "bmbframework/user-accounting",
+  "description": "Extension enfant de BMB User : absorption maîtrisée de Loginizer Pro (2FA, verrouillage anti-brute-force, listes IP et fermeture du corridor WordPress natif).",
+  "type": "library",
+  "version": "0.1.0",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.1",
+    "bmbframework/module-user": "^0.1.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Bmb\\Modules\\User\\Accounting\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Bmb\\Modules\\User\\Accounting\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "check": "@composer validate --strict",
+    "test": "@php ../../../vendor/bin/phpunit -c phpunit.xml.dist",
+    "analyse": "@php ../../../vendor/bin/phpstan analyse -c phpstan.neon.dist --no-progress --memory-limit=1G"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

@@ -1,0 +1,15 @@
+parameters:
+    phpVersion: 80100
+    level: 6
+    paths:
+        - src
+        - tests
+    treatPhpDocTypesAsCertain: false
+    scanFiles:
+        - ../../tests/phpstan-bootstrap.php
+    bootstrapFiles:
+        - ../../tests/phpstan-bootstrap.php
+        - tests/bootstrap.php
+    excludePaths:
+        analyse:
+            - tests/bootstrap.php
