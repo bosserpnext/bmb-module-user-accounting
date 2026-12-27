@@ -7,6 +7,8 @@ namespace Bmb\Modules\User\Accounting\Integration\WordPress;
 /**
  * Fermeture et surveillance du corridor WordPress natif (`wp-login.php`).
  *
+ * Flag PROF-P2B (seam nommée, sans découpe) : la collecte d'audit (option
+ * gelée M1 AUDIT_OPTION) est une seam candidate — découpe audit, vague X.
  * Le seul corridor canonique de connexion BOSS est le formulaire médiationné
  * par le module User (modale TELET / `/account/login/`). Le statut exposé est
  * `closed` (`native_forms_disabled`) : toute tentative de POST direct

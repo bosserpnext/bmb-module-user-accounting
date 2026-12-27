@@ -11,6 +11,8 @@ use Bmb\Modules\User\CPU\Port\Identity\TwoFactorVerifierPort;
 /**
  * Adaptateur Loginizer Security : absorbe le second facteur sans dépendance vitale.
  *
+ * Flag PROF-P2B (seam nommée, sans découpe) : l'émission de l'OTP e-mail
+ * (sendEmailOtp) est une seam candidate — vague X, absorption Loginizer.
  * - Détecte la préférence `loginizer_user_settings` (`2fa_app`, `2fa_email`,
  *   `question`) en respectant l'applicabilité par rôle et la liste blanche IP.
  * - Prépare le défi dans le même format que Loginizer (`loginizer_user_token`)
