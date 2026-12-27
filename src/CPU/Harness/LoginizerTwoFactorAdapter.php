@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bmb\Modules\User\Accounting;
+namespace Bmb\Modules\User\Accounting\CPU\Harness;
 
-use Bmb\Modules\User\CPU\Identity\RecoveryCodes;
-use Bmb\Modules\User\CPU\Identity\TwoFactorMethod;
-use Bmb\Modules\User\CPU\Identity\TwoFactorVerifierPort;
+use Bmb\Modules\User\CPU\Domain\Identity\RecoveryCodes;
+use Bmb\Modules\User\CPU\Domain\Identity\TwoFactorMethod;
+use Bmb\Modules\User\CPU\Port\Identity\TwoFactorVerifierPort;
 
 /**
  * Adaptateur Loginizer Security : absorbe le second facteur sans dépendance vitale.
@@ -137,14 +137,14 @@ final class LoginizerTwoFactorAdapter implements TwoFactorVerifierPort
                 ));
             }
 
-            $storedHashes = array_values(array_filter((array) ($settings['bosscore_recovery_hashes'] ?? []), 'is_string'));
+            $storedHashes = array_values(array_filter((array) ($settings['bosserpnext_recovery_hashes'] ?? []), 'is_string'));
             $match = RecoveryCodes::matchIndex($code, $storedHashes, $this->pepper());
             if ($match !== null) {
                 unset($storedHashes[$match]);
-                $settings['bosscore_recovery_hashes'] = array_values($storedHashes);
+                $settings['bosserpnext_recovery_hashes'] = array_values($storedHashes);
                 update_user_meta($userId, 'loginizer_user_settings', $settings);
 
-                return $this->consumed($userId, $settings['bosscore_recovery_hashes']);
+                return $this->consumed($userId, $settings['bosserpnext_recovery_hashes']);
             }
 
             $this->securityState->recordTwoFactorFailure($userId, $method);
@@ -186,7 +186,7 @@ final class LoginizerTwoFactorAdapter implements TwoFactorVerifierPort
             : [];
         $settings = is_array($settings) ? $settings : [];
         $emergency = array_filter((array) ($settings['2fa_emergency'] ?? []), 'is_scalar');
-        $hashes = array_filter((array) ($settings['bosscore_recovery_hashes'] ?? []), 'is_string');
+        $hashes = array_filter((array) ($settings['bosserpnext_recovery_hashes'] ?? []), 'is_string');
 
         return [
             'available' => $this->isAvailable(),

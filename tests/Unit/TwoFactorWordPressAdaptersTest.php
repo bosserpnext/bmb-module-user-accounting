@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Bmb\Modules\User\Accounting\Tests\Unit {
 
-    use Bmb\Modules\User\Accounting\LoginizerTwoFactorAdapter;
-    use Bmb\Modules\User\Accounting\WordPressCredentialVerifier;
-    use Bmb\Modules\User\CPU\Identity\TwoFactorMethod;
+    use Bmb\Modules\User\Accounting\CPU\Harness\LoginizerTwoFactorAdapter;
+    use Bmb\Modules\User\Accounting\CPU\Harness\WordPressCredentialVerifier;
+    use Bmb\Modules\User\CPU\Domain\Identity\TwoFactorMethod;
     use PHPUnit\Framework\TestCase;
 
     /**

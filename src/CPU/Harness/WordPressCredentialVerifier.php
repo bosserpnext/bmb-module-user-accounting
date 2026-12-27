@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Bmb\Modules\User\Accounting;
+namespace Bmb\Modules\User\Accounting\CPU\Harness;
 
-use Bmb\Modules\User\CPU\Identity\CredentialVerifierPort;
+use Bmb\Modules\User\CPU\Port\Identity\CredentialVerifierPort;
+use Bmb\Modules\User\Accounting\Integration\WordPress\NativeLoginCorridorMonitor;
 
 /**
  * Vérificateur d'identifiants WordPress sans effet de bord de session.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bmb\Modules\User\Accounting;
+namespace Bmb\Modules\User\Accounting\Integration\WordPress;
 
 /**
  * Fermeture et surveillance du corridor WordPress natif (`wp-login.php`).
@@ -37,10 +37,11 @@ final class NativeLoginCorridorMonitor
 
     public const CHANNEL_DISABLED = 'native_forms_disabled';
 
-    public const CONTEXT_FILTER = 'bosscore/user_is_mediated_auth';
+    public const CONTEXT_FILTER = 'bosserpnext/user_is_mediated_auth';
 
-    public const BYPASS_DETECTED_ACTION = 'bosscore/user_native_login_bypass_detected';
+    public const BYPASS_DETECTED_ACTION = 'bosserpnext/user_native_login_bypass_detected';
 
+    /** Identité gelée M1 : option persistante parvenue en base Lab (P2b, preuve probe). Purge code-side hors périmètre W8/D1 — la valeur reste intouchée. */
     public const AUDIT_OPTION = 'bosscore_user_native_corridor_audit';
 
     private static int $mediatedDepth = 0;
@@ -66,7 +67,7 @@ final class NativeLoginCorridorMonitor
         if (self::$mediatedDepth > 0) {
             return true;
         }
-        if (defined('BOSSCORE_MEDIATED_AUTH') && constant('BOSSCORE_MEDIATED_AUTH') === true) {
+        if (defined('BOSSERPNEXT_MEDIATED_AUTH') && constant('BOSSERPNEXT_MEDIATED_AUTH') === true) {
             return true;
         }
         if (function_exists('apply_filters')) {

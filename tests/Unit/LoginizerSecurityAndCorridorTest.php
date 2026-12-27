@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Bmb\Modules\User\Accounting\Tests\Unit {
 
     use Bmb\Modules\User\Accounting\AccountingExtension;
-    use Bmb\Modules\User\Accounting\LoginizerSecurityStateAdapter;
-    use Bmb\Modules\User\Accounting\LoginizerTwoFactorAdapter;
-    use Bmb\Modules\User\Accounting\NativeLoginCorridorMonitor;
-    use Bmb\Modules\User\Accounting\WordPressCredentialVerifier;
-    use Bmb\Modules\User\CPU\Identity\TwoFactorMethod;
+    use Bmb\Modules\User\Accounting\CPU\Harness\LoginizerSecurityStateAdapter;
+    use Bmb\Modules\User\Accounting\CPU\Harness\LoginizerTwoFactorAdapter;
+    use Bmb\Modules\User\Accounting\Integration\WordPress\NativeLoginCorridorMonitor;
+    use Bmb\Modules\User\Accounting\CPU\Harness\WordPressCredentialVerifier;
+    use Bmb\Modules\User\CPU\Domain\Identity\TwoFactorMethod;
     use Bmb\Modules\User\RegistryModule;
     use PHPUnit\Framework\TestCase;
 
@@ -169,7 +169,7 @@ namespace Bmb\Modules\User\Accounting\Tests\Unit {
             $monitor->boot();
 
             $captured = [];
-            $GLOBALS['wp_test_actions']['bosscore/user_native_login_bypass_detected'][] = static function (array $entry) use (&$captured): void {
+            $GLOBALS['wp_test_actions']['bosserpnext/user_native_login_bypass_detected'][] = static function (array $entry) use (&$captured): void {
                 $captured[] = $entry;
             };
             self::assertSame(2, $GLOBALS['wp_test_corridor_hooks']['login_init']['NativeLoginCorridorMonitor'] ?? null);
@@ -275,7 +275,7 @@ namespace {
         {
             $GLOBALS['wp_test_corridor_hooks'][$hook][is_array($callback) ? (new ReflectionClass($callback[0]))->getShortName() : 'closure'] = $priority;
             $name = is_array($callback) && is_string($callback[1]) ? $callback[1] : '';
-            if ($hook === 'bosscore/user_native_login_bypass_detected' || $name === 'observeWpLogin') {
+            if ($hook === 'bosserpnext/user_native_login_bypass_detected' || $name === 'observeWpLogin') {
                 $GLOBALS['wp_test_actions'][$hook][] = $callback;
             }
 

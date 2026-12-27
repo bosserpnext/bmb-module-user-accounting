@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bmb\Modules\User\Accounting;
+namespace Bmb\Modules\User\Accounting\CPU\Harness;
 
-use Bmb\Modules\User\CPU\Identity\LoginProtectionPort;
-use Bmb\Modules\User\CPU\Identity\TwoFactorMethod;
+use Bmb\Modules\User\CPU\Port\Identity\LoginProtectionPort;
+use Bmb\Modules\User\CPU\Domain\Identity\TwoFactorMethod;
+use Bmb\Modules\User\Accounting\Integration\WordPress\NativeLoginCorridorMonitor;
 
 /**
  * Lecture en temps réel de l'état de protection Loginizer / Loginizer Pro.
